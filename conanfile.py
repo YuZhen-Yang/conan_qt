@@ -7,7 +7,10 @@ class HelloWorldQt(ConanFile):
     generators = "CMakeDeps", "CMakeToolchain"
 
     def requirements(self):
-        self.requires("qt/5.15.18")
-
+        self.requires("qt/[~5.15]")    
+    def configure(self):
+        self.options["qt"].shared = True
+        self.options["qt"].widgets = True
+        self.options["qt"].opengl = "desktop"
     def layout(self):
         cmake_layout(self)
